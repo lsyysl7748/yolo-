@@ -1,0 +1,42 @@
+# YOLOv5 训练超参数（scratch-low）
+# 用法：train.py --hyp hyp.yaml
+
+# ---- 优化器 ----
+lr0: 0.01                 # 初始学习率
+lrf: 0.01                 # 最终学习率 = lr0 * lrf（余弦退火）
+momentum: 0.937           # SGD 动量
+weight_decay: 0.0005      # 权重衰减
+warmup_epochs: 3.0        # 预热轮数
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# ---- 损失权重 ----
+box: 0.05                 # 框回归损失权重
+cls: 0.5                  # 分类损失权重
+cls_pw: 1.0               # 分类 BCE 正样本权重
+obj: 1.0                  # 目标置信度损失权重
+obj_pw: 1.0
+iou_t: 0.2                # 训练时的 IoU 阈值
+anchor_t: 4.0             # anchor 匹配阈值
+fl_gamma: 0.0             # focal loss gamma（0=关闭）
+
+# ---- 颜色空间增强 ----
+hsv_h: 0.015              # 色调
+hsv_s: 0.7                # 饱和度
+hsv_v: 0.4                # 亮度
+
+# ---- 几何增强 ----
+degrees: 0.0              # 旋转角度范围（0=关闭）
+translate: 0.1            # 平移比例
+scale: 0.5                # 缩放比例
+shear: 0.0                # 剪切（0=关闭）
+perspective: 0.0          # 透视变换（0=关闭）
+
+# ---- 翻转 ----
+flipud: 0.0               # 上下翻转（茶芽场景关闭，因为上下有语义）
+fliplr: 0.5               # 左右翻转
+
+# ---- 混合增强 ----
+mosaic: 1.0               # 马赛克（4 图拼接）
+mixup: 0.0                # 混合（0=关闭）
+copy_paste: 0.0           # 复制粘贴（0=关闭，仅分割任务有效）
